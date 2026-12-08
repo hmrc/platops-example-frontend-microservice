@@ -37,6 +37,5 @@ class HelloWorldController @Inject()(
    request =>
     given RequestHeader = request
     given Messages      = request.messages
-    logger.warn("IA signInUrl:" + configuration.get[String]("internal-auth.signInUrl"))
     logger.warn("IA signInUrl base64:" + configuration.get[String]("internal-auth.signInUrl.base64"))
     Future.successful(Ok(helloWorldPage()))
