@@ -24,15 +24,19 @@ import uk.gov.hmrc.example.views.html.HelloWorldPage
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 
 import scala.concurrent.Future
+import play.api.{Logging, Configuration}
 
 @Singleton
 class HelloWorldController @Inject()(
+  configuration : Configuration,
   mcc           : MessagesControllerComponents,
   helloWorldPage: HelloWorldPage
-) extends FrontendController(mcc):
+) extends FrontendController(mcc) with Logging:
 
   val helloWorld: Action[AnyContent] = Action.async:
    request =>
     given RequestHeader = request
     given Messages      = request.messages
+    logger.warn("IA signInUrl:" + configuration.get[String]("internal-auth.signInUrl"))
+    logger.warn(configuration.get[String]("IA signInUrl base64:" + "internal-auth.signInUrl.base64"))
     Future.successful(Ok(helloWorldPage()))
